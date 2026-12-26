@@ -1,17 +1,27 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Directory Listing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Directory</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+    li { margin-bottom: 0.5rem; }
+  </style>
 </head>
 <body>
-  <h1>Files in Root</h1>
+  <h1>PDF Documents</h1>
   <ul>
     {% for file in site.static_files %}
-      {% comment %} Check if the file is in the root directory {% endcomment %}
-      {% assign path_parts = file.path | split: "/" %}
-      {% if path_parts.size == 2 %}
-        <li><a href="{{ file.path | relative_url }}">{{ file.name }}</a></li>
+      {% if file.extname == '.pdf' or file.extname == '.PDF' %}
+        {% assign path_parts = file.path | split: '/' %}
+        {% if path_parts.size == 2 %}
+          <li>
+            <a href="{{ file.path | relative_url }}">{{ file.name }}</a>
+          </li>
+        {% endif %}
       {% endif %}
     {% endfor %}
   </ul>
