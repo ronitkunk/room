@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Directory Listing</title>
+</head>
+<body>
+  <h1>Files in Root</h1>
+  <ul>
+    {% for file in site.static_files %}
+      {% comment %} Check if the file is in the root directory {% endcomment %}
+      {% assign path_parts = file.path | split: "/" %}
+      {% if path_parts.size == 2 %}
+        <li><a href="{{ file.path | relative_url }}">{{ file.name }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</body>
+</html>
