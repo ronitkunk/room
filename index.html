@@ -1,29 +1,13 @@
----
----
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schematics</title>
-  <style>
-    body { font-family: system-ui, monospace; max-width: 700px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-    li { margin-bottom: 0.5rem; }
-  </style>
+  <title>Schematics for storage units in Ronit's room</title>
 </head>
 <body>
-  <h1>PDF Documents</h1>
+  <h1><font face="Verdana">Schematics for storage units in Ronit's room</font></h1>
+  <h2><font face="Verdana">Goa</font></h2>
   <ul>
-    {% for file in site.static_files %}
-      {% if file.extname == '.pdf' or file.extname == '.PDF' %}
-        {% assign path_parts = file.path | split: '/' %}
-        {% if path_parts.size == 2 %}
-          <li>
-            <a href="{{ file.path | relative_url }}">{{ file.name }}</a>
-          </li>
-        {% endif %}
-      {% endif %}
-    {% endfor %}
+    <li><font face="Verdana">Left Desk Drawers: <a href="/room/ldesk.pdf">PDF</a></font></li>
   </ul>
 </body>
 </html>
